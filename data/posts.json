@@ -1,0 +1,52 @@
+[
+  {
+    "id": "seed-001",
+    "mood": "Inspired",
+    "voice": "Ice",
+    "platform": "X",
+    "context": "Early morning grind session",
+    "content": "5am. No alarm. No excuses. The work doesn't wait — neither do I. #Icyflamze",
+    "timestamp": "2026-05-01T05:00:00.000Z",
+    "status": "Posted"
+  },
+  {
+    "id": "seed-002",
+    "mood": "Reflective",
+    "voice": "Flamze",
+    "platform": "Instagram",
+    "context": "Looking back at the journey",
+    "content": "Every closed door was direction, not rejection. I had to lose the version of me that needed validation to find the version that creates it.\n\nStay rooted. Stay moving. 🔥\n\n#Icyflamze #Flamze #GrowthMindset #NigerianHipHop",
+    "timestamp": "2026-05-02T18:30:00.000Z",
+    "status": "Posted"
+  },
+  {
+    "id": "seed-003",
+    "mood": "Gritty",
+    "voice": "Both",
+    "platform": "TikTok",
+    "context": "Studio session late night",
+    "content": "POV: It's 2am and the beat just hit different. Ice mode activated. Flamze took over. New record incoming — y'all not ready 🧊🔥",
+    "timestamp": "2026-05-03T02:15:00.000Z",
+    "status": "Draft"
+  },
+  {
+    "id": "seed-004",
+    "mood": "Hyped",
+    "voice": "Flamze",
+    "platform": "Instagram",
+    "context": "Release week energy",
+    "content": "Release week. The EP is locked. The vision is clear. This is just the beginning of what Flamze sounds like at full power. Watch this space. 🔥🔥🔥\n\n#Icyflamze #EP #NigerianHipHop #NewMusic",
+    "timestamp": "2026-05-04T12:00:00.000Z",
+    "status": "Draft"
+  },
+  {
+    "id": "seed-005",
+    "mood": "Cold",
+    "voice": "Ice",
+    "platform": "X",
+    "context": "Competition watching",
+    "content": "Everybody's loud until it's time to perform. I let the music speak. Ice cold, always. #Icyflamze",
+    "timestamp": "2026-05-05T09:00:00.000Z",
+    "status": "Archived"
+  }
+]
