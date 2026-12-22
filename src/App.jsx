@@ -5,22 +5,22 @@ import { PostCards } from './components/PostCards'
 import { Library } from './components/Library'
 import { WeeklyView } from './components/WeeklyView'
 import { usePosts } from './hooks/usePosts'
-import { generatePosts } from './engine/personaEngineApi'
-import { regenerateSinglePost } from './engine/regeneratePost'
+import { generatePosts, regenerateSinglePost } from './engine/personaEngine'
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('generate')
-  const [generatedPosts, setGeneratedPosts] = useState([])
+  const [generatedIds, setGeneratedIds] = useState([])
   const [isGenerating, setIsGenerating] = useState(false)
   const [generateError, setGenerateError] = useState(null)
   const { posts, addPosts, updatePost } = usePosts()
+  const generatedPosts = posts.filter(post => generatedIds.includes(post.id))
 
   async function handleGenerate(input) {
     setIsGenerating(true)
     setGenerateError(null)
     try {
       const newPosts = await generatePosts(input)
-      setGeneratedPosts(newPosts)
+      setGeneratedIds(newPosts.map(post => post.id))
       addPosts(newPosts)
     } catch (err) {
       setGenerateError(err.message)
@@ -32,23 +32,11 @@ export default function App() {
   async function handleRegenerate(post) {
     setGenerateError(null)
     try {
-      const fresh = await regenerateSinglePost({
-        mood: post.mood,
-        voice: post.voice,
-        platform: post.platform,
-        context: post.context,
-        tone: post.tone ?? 50,
-      })
+      const fresh = regenerateSinglePost(post)
       updatePost(post.id, {
         content: fresh.content,
         timestamp: fresh.timestamp,
       })
-      setGeneratedPosts(prev =>
-        prev.map(p => p.id === post.id
-          ? { ...p, content: fresh.content, timestamp: fresh.timestamp }
-          : p
-        )
-      )
     } catch (err) {
       setGenerateError(err.message)
     }

@@ -1,6 +1,6 @@
 import { PostCard } from './PostCard'
 
-export function PostCards({ posts, onUpdate }) {
+export function PostCards({ posts, onUpdate, onRegenerate }) {
   if (!posts.length) {
     return (
       <div className="px-4 py-12 text-center">
@@ -14,7 +14,7 @@ export function PostCards({ posts, onUpdate }) {
     <div className="px-4 space-y-3 pb-4">
       <p className="text-xs text-zinc-500 uppercase tracking-wider">Generated Posts</p>
       {posts.map(post => (
-        <PostCard key={post.id} post={post} onUpdate={onUpdate} />
+        <PostCard key={post.id} post={post} onUpdate={onUpdate} onRegenerate={onRegenerate} />
       ))}
     </div>
   )
