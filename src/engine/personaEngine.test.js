@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { generatePosts } from './personaEngine'
+import { generatePosts, regenerateSinglePost } from './personaEngine'
 
 describe('personaEngine', () => {
   const baseInput = {
@@ -8,6 +8,15 @@ describe('personaEngine', () => {
     platform: 'X',
     context: 'Morning grind',
   }
+
+  it('cycles through local drafts without changing platform', () => {
+    const posts = generatePosts(baseInput)
+    for (const [index, post] of posts.entries()) {
+      const fresh = regenerateSinglePost(post)
+      expect(fresh.content).toBe(posts[(index + 1) % posts.length].content)
+      expect(fresh.platform).toBe(post.platform)
+    }
+  })
 
   it('returns exactly 3 posts', () => {
     const posts = generatePosts(baseInput)

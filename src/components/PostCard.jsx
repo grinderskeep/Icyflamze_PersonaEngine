@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { CharCounter } from './CharCounter'
 
 const PLATFORM_ICONS = { X: '𝕏', Instagram: '📸', TikTok: '🎵' }
 const VOICE_COLORS = {
@@ -89,7 +88,9 @@ export function PostCard({ post, onUpdate, onRegenerate }) {
       <div className="flex items-center justify-between pt-1">
         <div className="flex items-center gap-3">
           <span className="text-xs text-zinc-600">{date}</span>
-          <CharCounter content={editing ? content : post.content} platform={post.platform} />
+          <span className="text-xs text-zinc-400">
+            {(editing ? content : post.content).length}{post.platform === 'X' ? '/280' : ' chars'}
+          </span>
         </div>
         <div className="flex gap-2">
           {editing ? (
@@ -109,7 +110,7 @@ export function PostCard({ post, onUpdate, onRegenerate }) {
                 </button>
               )}
               <button
-                onClick={() => setEditing(true)}
+                onClick={() => { setContent(post.content); setEditing(true) }}
                 className="text-xs text-zinc-500 hover:text-zinc-300 px-2 py-1"
               >
                 Edit

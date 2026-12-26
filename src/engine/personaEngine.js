@@ -108,6 +108,12 @@ function buildPost({ mood, voice, platform, context, templateFn }) {
   }
 }
 
+export function regenerateSinglePost(post) {
+  const options = generatePosts(post)
+  const current = options.findIndex(option => option.content === post.content)
+  return options[(current + 1) % options.length]
+}
+
 export function generatePosts({ mood, voice, platform, context }) {
   const voiceKey = voice in TEMPLATES ? voice : 'Ice'
   const moodKey = mood in TEMPLATES[voiceKey] ? mood : 'Inspired'
